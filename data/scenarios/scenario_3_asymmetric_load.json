@@ -1,0 +1,42 @@
+{
+  "id": "scenario_3_asymmetric_load",
+  "name": "Scenario 3 - Asymmetric load",
+  "description": "10 buses travel Bengaluru to Kochi while only 4 travel Kochi to Bengaluru.",
+  "speed_kmph": 60,
+  "battery": {"range_km": 240, "reserve_km": 0},
+  "charging_policy": {"mode": "full_charge_fixed_duration", "default_charge_minutes": 25},
+  "route": {
+    "nodes": ["Bengaluru", "A", "B", "C", "D", "Kochi"],
+    "segments": [
+      {"from": "Bengaluru", "to": "A", "distance_km": 100},
+      {"from": "A", "to": "B", "distance_km": 120},
+      {"from": "B", "to": "C", "distance_km": 100},
+      {"from": "C", "to": "D", "distance_km": 120},
+      {"from": "D", "to": "Kochi", "distance_km": 100}
+    ]
+  },
+  "stations": [
+    {"id": "A", "charger_count": 1, "charge_minutes": 25},
+    {"id": "B", "charger_count": 1, "charge_minutes": 25},
+    {"id": "C", "charger_count": 1, "charge_minutes": 25},
+    {"id": "D", "charger_count": 1, "charge_minutes": 25}
+  ],
+  "weights": {"individual": 1.0, "operator": 1.0, "overall": 1.0},
+  "scheduler_config": {"max_charging_stops_per_bus": 4, "local_search_passes": 8},
+  "buses": [
+    {"id": "bus-BK-01", "operator": "kpn", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "19:00"},
+    {"id": "bus-BK-02", "operator": "freshbus", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "19:15"},
+    {"id": "bus-BK-03", "operator": "flixbus", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "19:30"},
+    {"id": "bus-BK-04", "operator": "kpn", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "19:45"},
+    {"id": "bus-BK-05", "operator": "freshbus", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "20:00"},
+    {"id": "bus-BK-06", "operator": "flixbus", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "20:15"},
+    {"id": "bus-BK-07", "operator": "kpn", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "20:30"},
+    {"id": "bus-BK-08", "operator": "freshbus", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "20:45"},
+    {"id": "bus-BK-09", "operator": "flixbus", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "21:00"},
+    {"id": "bus-BK-10", "operator": "kpn", "origin": "Bengaluru", "destination": "Kochi", "departure_time": "21:15"},
+    {"id": "bus-KB-01", "operator": "freshbus", "origin": "Kochi", "destination": "Bengaluru", "departure_time": "19:00"},
+    {"id": "bus-KB-02", "operator": "flixbus", "origin": "Kochi", "destination": "Bengaluru", "departure_time": "19:35"},
+    {"id": "bus-KB-03", "operator": "kpn", "origin": "Kochi", "destination": "Bengaluru", "departure_time": "20:10"},
+    {"id": "bus-KB-04", "operator": "freshbus", "origin": "Kochi", "destination": "Bengaluru", "departure_time": "20:45"}
+  ]
+}
